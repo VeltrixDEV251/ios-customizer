@@ -162,3 +162,29 @@ footer {
         margin-bottom: 110px;
     }
 }
+
+html, body {
+    min-height: 100%;
+    background-color: #080b16;
+}
+
+body {
+    min-height: 100vh;
+    display: block;
+    text-align: left;
+}
+
+.navbar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hero {
+    text-align: left;
+}
+
+.glass-card {
+    text-align: left;
+}
