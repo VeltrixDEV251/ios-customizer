@@ -290,3 +290,12 @@ body {
 .wallpaper-section:target {
     display: block;
 }
+body:has(#wallpapers:target) .hero,
+body:has(#wallpapers:target) .tools {
+    display: none;
+}
+
+body:has(#wallpapers:target) .wallpaper-section {
+    display: block;
+    margin-top: 30px;
+}
