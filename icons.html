@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d19">
+<title>Tinted Icons Studio</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 25px;
+    color: white;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(circle at top, #303b60, #090d19 65%);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 65px;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.back {
+    color: white;
+    text-decoration: none;
+    padding: 12px 17px;
+    border: 1px solid #ffffff30;
+    border-radius: 20px;
+    background: #ffffff12;
+}
+
+h1 {
+    font-size: 42px;
+    letter-spacing: -2px;
+    margin: 15px 0;
+}
+
+.description {
+    color: #aeb7ce;
+    line-height: 1.6;
+}
+
+.panel {
+    margin-top: 35px;
+    padding: 22px;
+    border: 1px solid #ffffff25;
+    border-radius: 25px;
+    background: #ffffff10;
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+}
+
+label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+input[type="color"] {
+    width: 100%;
+    height: 55px;
+    border: 0;
+    background: transparent;
+    margin-bottom: 25px;
+}
+
+.preview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.app {
+    text-align: center;
+    font-size: 12px;
+    color: #cbd2e5;
+}
+
+.icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 8px;
+    border-radius: 19px;
+    background: var(--tint);
+    display: grid;
+    place-items: center;
+    color: #172039;
+    font-size: 29px;
+    font-weight: 800;
+}
+
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 16px;
+    border: 0;
+    border-radius: 17px;
+    background: #8199e8;
+    color: white;
+    font-size: 16px;
+    font-weight: 750;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">iOS Customizer</div>
+    <a class="back" href="index.html">← Ana sayfa</a>
+</header>
+
+<main>
+    <span style="color:#aab8e8;letter-spacing:3px;font-size:11px">
+        IOS 18 CUSTOMIZATION
+    </span>
+
+    <h1>Tinted Icons.</h1>
+
+    <p class="description">
+        Kendi renk paletini oluştur ve simgelerini aynı tonda tasarla.
+    </p>
+
+    <section class="panel">
+        <label for="tint">Simge rengini seç</label>
+        <input type="color" id="tint" value="#9aabed">
+
+        <label>Canlı önizleme</label>
+
+        <div class="preview">
+            <div class="app">
+                <div class="icon">◉</div>
+                Camera
+            </div>
+
+            <div class="app">
+                <div class="icon">✉</div>
+                Mail
+            </div>
+
+            <div class="app">
+                <div class="icon">♫</div>
+                Music
+            </div>
+
+            <div class="app">
+                <div class="icon">⚙</div>
+                Settings
+            </div>
+
+            <div class="app">
+                <div class="icon">☏</div>
+                Phone
+            </div>
+
+            <div class="app">
+                <div class="icon">▣</div>
+                Photos
+            </div>
+        </div>
+
+        <button id="save">Rengi uygula</button>
+    </section>
+</main>
+
+<script>
+const colorPicker = document.getElementById("tint");
+const icons = document.querySelectorAll(".icon");
+
+function updateIcons() {
+    document.documentElement.style.setProperty(
+        "--tint",
+        colorPicker.value
+    );
+}
+
+colorPicker.addEventListener("input", updateIcons);
+document.getElementById("save").addEventListener("click", updateIcons);
+
+updateIcons();
+</script>
+
+</body>
+</html>
