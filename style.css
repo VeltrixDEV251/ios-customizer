@@ -283,3 +283,10 @@ body {
     font-size: 15px;
     font-weight: 700;
 }
+.wallpaper-section {
+    display: none;
+}
+
+.wallpaper-section:target {
+    display: block;
+}
